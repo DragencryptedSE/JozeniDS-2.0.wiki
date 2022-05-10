@@ -43,7 +43,7 @@ end)
 # Changing Values
 The Data Serializer 2.0 version allows any Instance to be stored under PresetPlayerData, alongside their attributes.
 
-This script features unrestricted saving, meaning that storing any instance type is possible. This includes: Models, Beams, Full NPCs, Scripts, LocalScripts, MeshParts, Highlight, and everything else featured in the "Insert Object" menu.
+This script features unrestricted saving, meaning that storing any instance type is possible. This includes: Models, Beams, Full NPCs, Scripts, LocalScripts, MeshParts, Highlight, and everything else featured in the "Insert Object" menu. However, it is recommended `PresetPlayerData` should be treated the same as the Data Serializer Legacy version.
 
 Instances supported:
 - Everything
@@ -52,7 +52,7 @@ Attribute data types supported:
 - All data types are supported.
 
 # Limitations
-If an object's property is referencing an Instance that will not be saved, it may be referenced to a `cloned` version of the object instead.
+If an object's property is referencing an Instance that will not be saved, it may be referenced to a `cloned` version of the object instead. This practice of setting the `Adronee` property is not good because it is referencing to an object of the game rather than the player. To make the `Adornee` officially an object of the Player, `Adornee` should be cloned, then let it be the new `Adornee`.
 
 Examples of objects with a property referencing an Instance:
 - `SurfaceGui.Adornee`
