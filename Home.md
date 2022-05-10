@@ -43,7 +43,7 @@ end)
 # Changing Values
 The Data Serializer 2.0 version allows any Instance to be stored under PresetPlayerData, alongside their attributes.
 
-This script features unrestricted saving, meaning that storing any instance type is possible. This includes: Models, Beams, Full NPCs, Scripts, LocalScripts, MeshParts, Highlight, and everything else featured in the "Insert Object" menu. However, it is recommended `PresetPlayerData` should be treated the same as the Data Serializer Legacy version.
+This script features unrestricted saving, meaning that storing any instance type is possible. This includes: Models, Beams, Full NPCs, Scripts, LocalScripts, MeshParts, Highlight, and everything else featured in the "Insert Object" menu. However, it is recommended `PresetPlayerData` should be treated the same as the [Data Serializer Legacy](https://github.com/DragencryptedSE/JozeniDS-Legacy/wiki#changing-values) version.
 
 Instances supported:
 - Everything
