@@ -60,7 +60,7 @@ Examples of objects with a property referencing an Instance:
 - `Motor6D.Part0`
 - `Beam.Attachment1`
 
-For example, if `SurfaceGui` and `SurfaceGui.Adornee` are not within the same `Model`, `SurfaceGui.Adornee` will be cloned to be set as the new `Adornee` for the next time the Player joins the experience. This practice of setting the `Adronee` property is not good because it is referencing to an object of the game rather than the player. To make the `Adornee` officially an object of the Player, `Adornee` should be cloned, then set it to be the new `Adornee`.
+For example, if `SurfaceGui` and `SurfaceGui.Adornee` are not within the same `Model`, `SurfaceGui.Adornee` will be cloned to be set as the new `Adornee` for the next time the Player joins the experience. This practice of setting the `Adronee` property is not good because it is referencing to an object of the game rather than the player. To make the `Adornee` officially an object of the Player, `Adornee` should be cloned, then set it as the new `Adornee`.
 
 ```
 -- example of making a new adornee.
