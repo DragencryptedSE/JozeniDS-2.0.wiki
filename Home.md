@@ -62,6 +62,16 @@ Examples of objects with a property referencing an Instance:
 
 For example, if `SurfaceGui` and `SurfaceGui.Adornee` are not within the same `Model`, `SurfaceGui.Adornee` will be cloned to be set as the new `Adornee` for the next time the Player joins the experience. This practice of setting the `Adronee` property is not good because it is referencing to an object of the game rather than the player. To make the `Adornee` officially an object of the Player, `Adornee` should be cloned, then set it to be the new `Adornee`.
 
+```
+-- example of making a new adornee.
+local SurfaceGui
+
+local newAdornee = SurfaceGui.Adornee:Clone()
+newAdornee.Parent = SurfaceGui.Adornee.Parent
+
+SurfaceGui.Adornee = newAdornee
+```
+
 ## Using the Command Bar
 PresetPlayerData will be cloned to the Player, however the script is going to think the whole folder is new everytime, therefore it will create a number of `PresetPlayerData` folders within itself depending on the number of times the player rejoins the game. To prevent this, an attribute named "GUID" must be set on `PresetPlayerData` and its descendants. This is possible using the command bar. 
 
