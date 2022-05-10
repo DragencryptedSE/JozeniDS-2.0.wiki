@@ -1,4 +1,4 @@
-Welcome to the JozeniDS-Legacy wiki!
+Welcome to the JozeniDS-2.0 wiki!
 
 # Configure Settings
 Opening the script will lead you to the main settings, configure to your liking:
