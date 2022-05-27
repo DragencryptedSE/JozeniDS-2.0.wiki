@@ -74,4 +74,5 @@ Deletes the key associated with this DataStore.
 ```
 
 ### Returns
-Returns a dictionary of the old deleted data, and DataStoreKeyInfo object.
+- a dictionary of the old deleted data,
+- DataStoreKeyInfo object.
