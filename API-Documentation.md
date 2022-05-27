@@ -13,6 +13,10 @@ A dictionary list of DataStores currently in use.
 ```
 Gets the data store from DataStoreService.
 ```
+**Defaults**
+- name = `""` (optional)
+- options = `nil` (optional)
+
 **Returns**
 [DataStore](https://github.com/DragencryptedSE/JozeniDS-2.0/wiki/API-Documentation#datastore) object with usable functions.
 
@@ -22,6 +26,9 @@ Gets the data store from DataStoreService.
 ```
 Sets the number of retries and the time of delay (in seconds) in between retries.
 ```
+**Defaults** 
+- retries = `3` (optional)
+- delay = `2.0` (optional)
 
 # DataStore
 
@@ -40,6 +47,12 @@ Initializes/gets the data store folder for the player. If the folder does not ex
 If the player does not have old data, then PresetPlayerData will be set as the new default data for the player. 
 plr:SetAttribute("DataStoreLoaded", folderName: string) is called after the player finishes loading, returns the name of Folder.
 ```
+**Defaults**
+- plr = `Player`
+- key = `string`
+- userids = `nil` (optional)
+- options = `nil` (optional)
+
 **Returns**
 - the Folder of PlayerData that is parented to the player, 
 - a dictionary of serialized PlayerData, 
@@ -55,6 +68,9 @@ Serializes the folder, then sends it to the Data Store.
 plr:SetAttribute("IsSavingData", true) is called first, while DataStore is updating data.
 plr:SetAttribute("IsSavingData", false) is called after the DataStore finishes updating data.
 ```
+**Defaults**
+- plr = `Player`
+- key = `string`
 
 ***
 
@@ -65,6 +81,9 @@ This is only recommended to use when the player is removing.
 plr:SetAttribute("IsSavingData", true) is called first, while DataStore is updating data.
 plr:SetAttribute("IsSavingData", false) is called after the DataStore finishes updating data.
 ```
+**Defaults**
+- plr = `Player`
+- key = `string`
 
 ***
 
@@ -72,6 +91,8 @@ plr:SetAttribute("IsSavingData", false) is called after the DataStore finishes u
 ```
 Deletes the key associated with this DataStore.
 ```
+**Defaults**
+- key = `string`
 
 **Returns**
 - a dictionary of the old deleted data,
