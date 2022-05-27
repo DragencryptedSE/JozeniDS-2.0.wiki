@@ -13,7 +13,7 @@ A dictionary list of DataStores currently in use.
 ```
 Gets the data store from DataStoreService.
 ```
-### Returns
+**Returns**
 [DataStore](https://github.com/DragencryptedSE/JozeniDS-2.0/wiki/API-Documentation#datastore) object with usable functions.
 
 ***
@@ -40,7 +40,7 @@ Initializes/gets the data store folder for the player. If the folder does not ex
 If the player does not have old data, then PresetPlayerData will be set as the new default data for the player. 
 plr:SetAttribute("DataStoreLoaded", folderName: string) is called after the player finishes loading, returns the name of Folder.
 ```
-### Returns
+**Returns**
 - the Folder of PlayerData that is parented to the player, 
 - a dictionary of serialized PlayerData, 
 - [DataStoreKeyInfo](https://developer.roblox.com/en-us/api-reference/class/DataStoreKeyInfo) object if the player has played before, or [Version Identifier](https://developer.roblox.com/en-us/api-reference/class/DataStoreObjectVersionInfo) object if the player is new. 
@@ -73,6 +73,6 @@ plr:SetAttribute("IsSavingData", false) is called after the DataStore finishes u
 Deletes the key associated with this DataStore.
 ```
 
-### Returns
+**Returns**
 - a dictionary of the old deleted data,
 - DataStoreKeyInfo object.
