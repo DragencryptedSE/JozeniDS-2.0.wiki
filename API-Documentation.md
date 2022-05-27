@@ -9,7 +9,7 @@ A dictionary list of DataStores currently in use.
 
 ## Methods
 
-[DataStore](https://github.com/DragencryptedSE/JozeniDS-2.0/wiki/_new#datastore) DataSerializer:GetStore([string](https://developer.roblox.com/en-us/api-reference/lua-docs/string) name, [DataStoreOptions](https://developer.roblox.com/en-us/api-reference/class/DataStoreOptions) options) 
+[DataStore](https://github.com/DragencryptedSE/JozeniDS-2.0/wiki/API-Documentation#datastore) DataSerializer:GetStore([string](https://developer.roblox.com/en-us/api-reference/lua-docs/string) name, [DataStoreOptions](https://developer.roblox.com/en-us/api-reference/class/DataStoreOptions) options) 
 ```
 Gets the data store from DataStoreService.
 ```
