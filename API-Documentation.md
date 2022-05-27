@@ -1,15 +1,13 @@
-# API Documentation
+# DataSerializer
 
-## DataSerializer
-
-### Properties
+## Properties
 
 `dictionary` DataSerializer.DataStores 
 ```
 A dictionary list of DataStores currently in use.
 ```
 
-### Methods
+## Methods
 
 [DataStore](https://github.com/DragencryptedSE/JozeniDS-2.0/wiki/_new#datastore) DataSerializer:GetStore([string](https://developer.roblox.com/en-us/api-reference/lua-docs/string) name, [DataStoreOptions](https://developer.roblox.com/en-us/api-reference/class/DataStoreOptions) options) 
 ```
@@ -23,16 +21,16 @@ Gets the data store from DataStoreService.
 Sets the number of retries and the time of delay (in seconds) in between retries.
 ```
 
-## DataStore
+# DataStore
 
-### Properties
+## Properties
 
 [GlobalDataStore](https://developer.roblox.com/en-us/api-reference/class/GlobalDataStore) DataStore.GlobalDataStore 
 ```
 The GlobalDataStore currently being used.
 ```
 
-### Methods
+## Methods
 
 [folder](https://developer.roblox.com/en-us/api-reference/class/Folder), `dictionary`, `variant` DataStore:Get([Player](https://developer.roblox.com/en-us/api-reference/class/Player) plr, [string](https://developer.roblox.com/en-us/api-reference/lua-docs/string) key, [array](https://developer.roblox.com/en-us/api-reference/lua-docs/table) userids, [DataStoreSetOptions](https://developer.roblox.com/en-us/api-reference/class/DataStoreSetOptions) options)
 ```
