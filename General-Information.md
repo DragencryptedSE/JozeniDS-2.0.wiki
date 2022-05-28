@@ -2,9 +2,8 @@ Welcome to the JozeniDS-2.0 wiki!
 
 # Initial Setup
 - A folder named "PresetPlayerData" must be present under the `ServerStorage`. This will be used as the default folder for each new player.
-
-## Post Setup
-Remove all GUIDs with the command bar in Studio using this code below. This is the part where you want to start customizing PresetPlayerData, it can be achieved by adding Value objects and folders within the preset folder. More information about setting up PresetPlayerData can be found [here](https://github.com/DragencryptedSE/JozeniDS-2.0/wiki/General-Information#changing-values). 
+- Remove all GUIDs with the command bar in Studio using this code below. This is the part where you want to start customizing PresetPlayerData, it can be achieved by adding Value objects and folders within the preset folder. More information about setting up PresetPlayerData can be found [here](https://github.com/DragencryptedSE/JozeniDS-2.0/wiki/General-Information#changing-values). 
+Remove GUIDs: 
 ```
 local HttpService = game:GetService("HttpService")
 local ServerStorage = game:GetService("ServerStorage")
