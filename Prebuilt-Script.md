@@ -1,5 +1,5 @@
 # Script
-This is a script that utilizes this module.
+This script and the DataSerializer module must be parented to `ServerScriptService`.
 ```
 --[Made by Jozeni00]--
 --settings
