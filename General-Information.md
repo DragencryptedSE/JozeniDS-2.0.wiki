@@ -4,7 +4,7 @@ Welcome to the JozeniDS-2.0 wiki!
 - A folder named "PresetPlayerData" must be present under the `ServerStorage`. This will be used as the default folder for each new player.
 
 ## Post Setup
-1. Remove all GUIDs with the command bar in Studio using this code below. This is the part where you want to start customizing PresetPlayerData, it can be achieved by adding Value objects and folders within the preset folder. More information about setting up PresetPlayerData can be found [here](https://github.com/DragencryptedSE/JozeniDS-2.0/wiki/General-Information#changing-values). 
+Remove all GUIDs with the command bar in Studio using this code below. This is the part where you want to start customizing PresetPlayerData, it can be achieved by adding Value objects and folders within the preset folder. More information about setting up PresetPlayerData can be found [here](https://github.com/DragencryptedSE/JozeniDS-2.0/wiki/General-Information#changing-values). 
 ```
 local HttpService = game:GetService("HttpService")
 local ServerStorage = game:GetService("ServerStorage")
@@ -26,45 +26,6 @@ end
 setUniqueId(PresetPlayerData)
 for i, v in pairs(PresetPlayerData:GetDescendants()) do
     setUniqueId(v)
-end
-```
-
-2. Now that the GUID attributes are cleared from PresetPlayerData, it will need have a new GUID. 
-Paste this code into the command bar to add a GUID attribute to PresetPlayerData:
-```
-local serverStorage = game:GetService("ServerStorage")
-local HttpService = game:GetService("HttpService")
-local preset = serverStorage:FindFirstChild("PresetPlayerData")
-
-local function checkMatchId(folder)
-	local function checkObj(scannedObj, ParaObject)
-		if scannedObj ~= ParaObject then
-			local guid = scannedObj:GetAttribute("GUID")
-			if guid then
-				if guid == ParaObject:GetAttribute("GUID") then
-					ParaObject:SetAttribute("GUID", HttpService:GenerateGUID(false))
-					checkMatchId(ParaObject)
-				end
-			end
-		end
-	end
-	
-	checkObj(preset, folder)
-	for i, v in pairs(preset:GetDescendants()) do
-		checkObj(v, folder)
-	end
-end
-
-local function setGuid(folder)
-	if not folder:GetAttribute("GUID") then
-		folder:SetAttribute("GUID", HttpService:GenerateGUID(false))
-		checkMatchId(folder)
-	end
-end
-
-setGuid(preset)
-for i, v in pairs(preset:GetDescendants()) do
-	setGuid(v)
 end
 ```
 
@@ -100,11 +61,18 @@ newAdornee.Parent = SurfaceGui.Adornee.Parent
 SurfaceGui.Adornee = newAdornee
 ```
 
-## Using the Command Bar
-PresetPlayerData will be cloned to the Player, however the script is going to think the whole folder is new everytime, therefore it will create a number of `PresetPlayerData` folders within itself depending on the number of times the player rejoins the game. To prevent this, an attribute named "GUID" must be set on `PresetPlayerData` and its descendants. This is possible using the command bar. 
+## MeshParts and Scripts
+MeshParts, Scripts, and SurfaceAppearance can persist, but they need to be present within the `ServerStorage` service.
 
-Setting GUIDs during a live game will not be necessary because this script will set the GUIDs on objects automatically. A live game is when the client is playing the game.
+* For scripts to save, the name must match with the one in ServerStorage.
+* MeshParts and SurfaceAppearances must have matching copies containing the same Properties as the one in ServerStorage. Name will not matter.
 
+## Deprecated Objects
+Deprecated objects are objects that are no longer being maintained by Roblox engineers. These objects are supported in this script, but certain objects may not fully persist, meanining that there are certain properties of deprecated objects that may not save.
+
+# Post Setup
+
+Now that PresetPlayerData has been fully customized, it will need the GUID attributes once again.
 Set GUIDs:
 ```
 local serverStorage = game:GetService("ServerStorage")
@@ -143,39 +111,10 @@ for i, v in pairs(preset:GetDescendants()) do
 end
 ```
 
-Remove GUIDs:
-```
-local HttpService = game:GetService("HttpService")
-local ServerStorage = game:GetService("ServerStorage")
-local PresetPlayerData = ServerStorage:FindFirstChild("PresetPlayerData")
+## Using the Command Bar
+PresetPlayerData will be cloned to the Player, however the script is going to think the whole folder is new everytime, therefore it will create a number of `PresetPlayerData` folders within itself depending on the number of times the player rejoins the game. To prevent this, an attribute named "GUID" must be set on `PresetPlayerData` and its descendants. This is possible using the command bar. 
 
-if not PresetPlayerData then
-    PresetPlayerData = Instance.new("Folder")
-    PresetPlayerData.Name = "PresetPlayerData"
-    PresetPlayerData.Parent = ServerStorage
-end
-
-local function setUniqueId(object)
-    local aName = "GUID"
-    if object:GetAttribute(aName) then
-        object:SetAttribute(aName, nil)
-    end
-end
-
-setUniqueId(PresetPlayerData)
-for i, v in pairs(PresetPlayerData:GetDescendants()) do
-    setUniqueId(v)
-end
-```
-
-## MeshParts and Scripts
-MeshParts, Scripts, and SurfaceAppearance can persist, but they need to be present within the `ServerStorage` service.
-
-* For scripts to save, the name must match with the one in ServerStorage.
-* MeshParts and SurfaceAppearances must have matching copies containing the same Properties as the one in ServerStorage. Name will not matter.
-
-## Deprecated Objects
-Deprecated objects are objects that are no longer being maintained by Roblox engineers. These objects are supported in this script, but certain objects may not fully persist, meanining that there are certain properties of deprecated objects that may not save.
+Setting GUIDs during a live game will not be necessary because this script will set the GUIDs on objects automatically. A live game is when the client is playing the game.
 
 # Read and Write Requests Info
 Roblox's Data Stores offer a limited amount of Read and Write requests within an experience, therefore it is important to know when this script is requesting to read and write.
