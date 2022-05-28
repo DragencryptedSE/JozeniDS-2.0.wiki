@@ -1,31 +1,75 @@
 Welcome to the JozeniDS-2.0 wiki!
 
-# Configure Settings
-Opening the script will lead you to the main settings, configure to your liking:
+# Initial Setup
+- A folder named "PresetPlayerData" must be present under the `ServerStorage`. This will be used as the default folder for each new player.
+
+## Post Setup
+1. Remove all GUIDs with the command bar in Studio using this code below. This is the part where you want to start customizing PresetPlayerData, it can be achieved by adding Value objects and folders within the preset folder. More information about setting up PresetPlayerData can be found here. 
 ```
-local DataSettings = {
-	--{DATA}--
-	--Any changes made below are susceptible to a clean data wipe, or revert data to its previous.
-	["Name"] = "DS_Test2V0-0-0"; --DataStore name for the entire game.
-	["Scope"] = ""; --The scope of the datastore for a live game. Roblox officially discourages the use of Scope.
-	["Key"] = "Plr_"; --prefix for key. Example: "Player_" is used for "Player_123456".
+local HttpService = game:GetService("HttpService")
+local ServerStorage = game:GetService("ServerStorage")
+local PresetPlayerData = ServerStorage:FindFirstChild("PresetPlayerData")
 
-	--{FEATURES}--
-	["FolderName"] = "PlayerData"; --Name of the folder that will appear under the Player.
-	["LoadedName"] = "DataStoreLoaded"; --Name of attribute when the player successfully loads DataStore.
+if not PresetPlayerData then
+    PresetPlayerData = Instance.new("Folder")
+    PresetPlayerData.Name = "PresetPlayerData"
+    PresetPlayerData.Parent = ServerStorage
+end
 
-	["AutoSave"] = true; --set to true to enable auto saving.
-	["SaveTime"] = 1; --time (in minutes) how often it should automatically save.
+local function setUniqueId(object)
+    local aName = "GUID"
+    if object:GetAttribute(aName) then
+        object:SetAttribute(aName, nil)
+    end
+end
 
-	["UseStudioScope"] = true; --set to true to use a different Scope for Studio only.
-	["DevName"] = "DEV_DS_Test2V0-0-0"; --Name of the Data Store for Studio if UseStudioScope is true.
-	["DevScope"] = ""; --Scope of the Data Store for Studio, if UseStudioScope is true.
-	["DevKey"] = "Dev_"; --Key of the Data Store for Studio, if UseStudioScope is true.
-}
+setUniqueId(PresetPlayerData)
+for i, v in pairs(PresetPlayerData:GetDescendants()) do
+    setUniqueId(v)
+end
+```
+
+2. Now that the GUID attributes are cleared from PresetPlayerData, it will need have a new GUID. 
+Paste this code into the command bar to add a GUID attribute to PresetPlayerData:
+```
+local serverStorage = game:GetService("ServerStorage")
+local HttpService = game:GetService("HttpService")
+local preset = serverStorage:FindFirstChild("PresetPlayerData")
+
+local function checkMatchId(folder)
+	local function checkObj(scannedObj, ParaObject)
+		if scannedObj ~= ParaObject then
+			local guid = scannedObj:GetAttribute("GUID")
+			if guid then
+				if guid == ParaObject:GetAttribute("GUID") then
+					ParaObject:SetAttribute("GUID", HttpService:GenerateGUID(false))
+					checkMatchId(ParaObject)
+				end
+			end
+		end
+	end
+	
+	checkObj(preset, folder)
+	for i, v in pairs(preset:GetDescendants()) do
+		checkObj(v, folder)
+	end
+end
+
+local function setGuid(folder)
+	if not folder:GetAttribute("GUID") then
+		folder:SetAttribute("GUID", HttpService:GenerateGUID(false))
+		checkMatchId(folder)
+	end
+end
+
+setGuid(preset)
+for i, v in pairs(preset:GetDescendants()) do
+	setGuid(v)
+end
 ```
 
 # Retrieving Data Folder
-For example, it is possible to retrieve the data store folder with the following code:
+After DataStore:Get() is called, it will set an attribute named "DataStoreLoaded" to the `Player` containing the name of the `Folder` that is parented to the Player. This example shows how to retrieve the PlayerData folder from the Player:
 ```
 local Players = game:GetService("Players")
 
