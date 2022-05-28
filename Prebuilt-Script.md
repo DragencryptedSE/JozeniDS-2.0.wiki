@@ -1,4 +1,3 @@
-# Script
 This script and the DataSerializer module must be parented to `ServerScriptService`.
 ```
 --[Made by Jozeni00]--
