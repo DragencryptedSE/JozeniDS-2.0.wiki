@@ -96,4 +96,4 @@ Deletes the key associated with this DataStore.
 
 **Returns**
 - a dictionary of the old deleted data,
-- DataStoreKeyInfo object.
+- [DataStoreKeyInfo](https://developer.roblox.com/en-us/api-reference/class/DataStoreKeyInfo) object.
