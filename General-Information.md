@@ -74,6 +74,11 @@ Deprecated objects are objects that are no longer being maintained by Roblox eng
 
 Now that PresetPlayerData has been fully customized, it will need the GUID attributes once again.
 
+## Using the Command Bar
+PresetPlayerData will be cloned to the Player, however the script is going to think the whole folder is new everytime, therefore it will create a number of `PresetPlayerData` folders within itself depending on the number of times the player rejoins the game. To prevent this, an attribute named "GUID" must be set on `PresetPlayerData` and its descendants. This is possible using the command bar. 
+
+Setting GUIDs during a live game will not be necessary because using `DataStore:Update()` or `DataStore:CleanUpdate()` will set the GUIDs on objects automatically. A live game is when the client is playing the game.
+
 Set GUIDs:
 ```
 local serverStorage = game:GetService("ServerStorage")
@@ -111,18 +116,6 @@ for i, v in pairs(preset:GetDescendants()) do
 	setGuid(v)
 end
 ```
-
-## Using the Command Bar
-PresetPlayerData will be cloned to the Player, however the script is going to think the whole folder is new everytime, therefore it will create a number of `PresetPlayerData` folders within itself depending on the number of times the player rejoins the game. To prevent this, an attribute named "GUID" must be set on `PresetPlayerData` and its descendants. This is possible using the command bar. 
-
-Setting GUIDs during a live game will not be necessary because this script will set the GUIDs on objects automatically. A live game is when the client is playing the game.
-
-# Read and Write Requests Info
-Roblox's Data Stores offer a limited amount of Read and Write requests within an experience, therefore it is important to know when this script is requesting to read and write.
-
-- Player Joining, will read once.
-- Player Leaving, will read and write once.
-- If AutoSave is `true`, every `interval` will read and write.
 
 # Other Uses
 
