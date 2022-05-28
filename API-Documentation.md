@@ -41,7 +41,7 @@ The GlobalDataStore currently being used.
 
 ## Methods
 
-[Folder](https://developer.roblox.com/en-us/api-reference/class/Folder), `dictionary`, `variant` DataStore:Get([Player](https://developer.roblox.com/en-us/api-reference/class/Player) plr, [string](https://developer.roblox.com/en-us/api-reference/lua-docs/string) key, [array](https://developer.roblox.com/en-us/api-reference/lua-docs/table) userids, [DataStoreSetOptions](https://developer.roblox.com/en-us/api-reference/class/DataStoreSetOptions) options)
+[Folder](https://developer.roblox.com/en-us/api-reference/class/Folder), `dictionary`, `variant` DataStore:Get([Player](https://developer.roblox.com/en-us/api-reference/class/Player) plr, [string](https://developer.roblox.com/en-us/api-reference/lua-docs/string) key, [array](https://developer.roblox.com/en-us/api-reference/lua-docs/table) userids, [DataStoreSetOptions](https://developer.roblox.com/en-us/api-reference/class/DataStoreSetOptions) options) `[Yields]`
 ```
 Initializes/gets the data store folder for the player. If the folder does not exist, it will make a new one and parent it to the player. 
 If the player does not have old data, then PresetPlayerData will be set as the new default data for the player. 
@@ -62,7 +62,7 @@ If an error occured while retrieving Player data, then only the Folder will be r
 
 ***
 
-`void` DataStore:Update([Player](https://developer.roblox.com/en-us/api-reference/class/Player) plr, [string](https://developer.roblox.com/en-us/api-reference/lua-docs/string) key)
+`void` DataStore:Update([Player](https://developer.roblox.com/en-us/api-reference/class/Player) plr, [string](https://developer.roblox.com/en-us/api-reference/lua-docs/string) key) `[Yields]`
 ```
 Serializes the folder, then sends it to the Data Store.
 plr:SetAttribute("IsSavingData", true) is called first, while DataStore is updating data.
@@ -74,7 +74,7 @@ plr:SetAttribute("IsSavingData", false) is called after the DataStore finishes u
 
 ***
 
-`void` DataStore:CleanUpdate([Player](https://developer.roblox.com/en-us/api-reference/class/Player) plr, [string](https://developer.roblox.com/en-us/api-reference/lua-docs/string) key)
+`void` DataStore:CleanUpdate([Player](https://developer.roblox.com/en-us/api-reference/class/Player) plr, [string](https://developer.roblox.com/en-us/api-reference/lua-docs/string) key) `[Yields]`
 ```
 Same as DataStore:Update() except it also cleans up debris from ObjectValues.
 This is only recommended to use when the player is removing.
@@ -87,7 +87,7 @@ plr:SetAttribute("IsSavingData", false) is called after the DataStore finishes u
 
 ***
 
-`dictionary`, [DataStoreKeyInfo](https://developer.roblox.com/en-us/api-reference/class/DataStoreKeyInfo) DataStore:Remove([string](https://developer.roblox.com/en-us/api-reference/lua-docs/string) key)
+`dictionary`, [DataStoreKeyInfo](https://developer.roblox.com/en-us/api-reference/class/DataStoreKeyInfo) DataStore:Remove([string](https://developer.roblox.com/en-us/api-reference/lua-docs/string) key) `[Yields]`
 ```
 Deletes the key associated with this DataStore.
 ```
