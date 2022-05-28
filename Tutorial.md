@@ -29,7 +29,7 @@ for i, v in pairs(PresetPlayerData:GetDescendants()) do
 end
 ```
 
-This is the part where you want to start customizing PresetPlayerData, it can be achieved by adding Value objects and folders within the preset folder. More information about setting up PresetPlayerData can be found [here](https://github.com/DragencryptedSE/JozeniDS-2.0/wiki/General-Information#changing-values). 
+This is the part where you want to start customizing PresetPlayerData, it can be achieved by adding Value objects and folders within the preset folder. More information about setting up PresetPlayerData can be found [here](https://github.com/DragencryptedSE/JozeniDS-2.0/wiki/Tutorial#changing-values). 
 
 # Changing Values
 The Data Serializer 2.0 version allows any Instance to be stored under PresetPlayerData, alongside their attributes.
