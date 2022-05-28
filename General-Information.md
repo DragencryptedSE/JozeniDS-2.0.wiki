@@ -68,22 +68,6 @@ for i, v in pairs(preset:GetDescendants()) do
 end
 ```
 
-# Retrieving Data Folder
-After DataStore:Get() is called, it will set an attribute named "DataStoreLoaded" to the `Player` containing the name of the `Folder` that is parented to the Player. This example shows how to retrieve the PlayerData folder from the Player:
-```
-local Players = game:GetService("Players")
-
-Players.PlayerAdded:Connect(function(Player)
-    --check if data store loaded
-    if not Player:GetAttribute("DataStoreLoaded") then
-        Player:GetAttributeChangedSignal("DataStoreLoaded"):Wait()
-    end
-    
-    --find Player Data folder
-    local PlayerData = Player:FindFirstChild(Player:GetAttribute("DataStoreLoaded"))
-end)
-```
-
 # Changing Values
 The Data Serializer 2.0 version allows any Instance to be stored under PresetPlayerData, alongside their attributes.
 
@@ -199,6 +183,24 @@ Roblox's Data Stores offer a limited amount of Read and Write requests within an
 - Player Joining, will read once.
 - Player Leaving, will read and write once.
 - If AutoSave is `true`, every `interval` will read and write.
+
+# Other Uses
+
+## Retrieving Data Folder
+After DataStore:Get() is called, it will set an attribute named "DataStoreLoaded" to the `Player` containing the name of the `Folder` that is parented to the Player. This example shows how to retrieve the PlayerData folder from the Player:
+```
+local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(Player)
+    --check if data store loaded
+    if not Player:GetAttribute("DataStoreLoaded") then
+        Player:GetAttributeChangedSignal("DataStoreLoaded"):Wait()
+    end
+    
+    --find Player Data folder
+    local PlayerData = Player:FindFirstChild(Player:GetAttribute("DataStoreLoaded"))
+end)
+```
 
 ## Making a Save Icon
 While the Player's data is saving, `Player:GetAttribute("IsSavingData")` will be set to `true`, then `false` when it finishes saving data on the Player. 
