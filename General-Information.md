@@ -2,7 +2,7 @@ Welcome to the JozeniDS-2.0 wiki!
 
 # Initial Setup
 - A folder named "PresetPlayerData" must be present under the `ServerStorage`. This will be used as the default folder for each new player.
-- If you want to customize PresetPlayerData and it has GUID attributes, remove all GUIDs with the command bar in Studio using this code below. This is the part where you want to start customizing PresetPlayerData, it can be achieved by adding Value objects and folders within the preset folder. More information about setting up PresetPlayerData can be found [here](https://github.com/DragencryptedSE/JozeniDS-2.0/wiki/General-Information#changing-values). 
+- If you want to customize PresetPlayerData and it has GUID attributes, remove all GUIDs with the command bar in Studio using this code below. 
 
 Remove GUIDs: 
 ```
@@ -28,6 +28,8 @@ for i, v in pairs(PresetPlayerData:GetDescendants()) do
     setUniqueId(v)
 end
 ```
+
+This is the part where you want to start customizing PresetPlayerData, it can be achieved by adding Value objects and folders within the preset folder. More information about setting up PresetPlayerData can be found [here](https://github.com/DragencryptedSE/JozeniDS-2.0/wiki/General-Information#changing-values). 
 
 # Changing Values
 The Data Serializer 2.0 version allows any Instance to be stored under PresetPlayerData, alongside their attributes.
