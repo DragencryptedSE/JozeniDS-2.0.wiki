@@ -8,6 +8,42 @@
 A dictionary list of DataStores currently in use.
 ```
 
+### FileName
+`string` DataSerializer.FileName 
+```
+A new name for PresetPlayerData when it gets cloned to the player.
+```
+
+### LoadedName
+`string` DataSerializer.LoadedName 
+```
+Name of an attribute that fires on the player when PlayerData is loaded.
+```
+
+### IsSavingName
+`string` DataSerializer.IsSavingName 
+```
+Name of an attribute that fires on the player when data is saving.
+```
+
+### RetryCount
+`int` DataSerializer.RetryCount 
+```
+Number of failed save attempts before cancelling.
+```
+
+### RetryDelay
+`number` DataSerializer.RetryDelay 
+```
+Time (in seconds) between failed save attempts.
+```
+
+### DebugInfo
+`bool` DataSerializer.DebugInfo 
+```
+Show aditional details when a player saves data.
+```
+
 ## Methods
 
 ### GetStore
@@ -24,6 +60,10 @@ Gets the data store from DataStoreService.
 
 ***
 ### SetRetries
+```
+WARNING: This method no longer exists in newer versions.
+Use `DataSerializer.RetryCount` and `DataSerializer.RetryDelay` instead.
+```
 `void` DataSerializer:SetRetries([int](https://developer.roblox.com/en-us/api-reference/lua-docs/math) retries, [double](https://developer.roblox.com/en-us/api-reference/lua-docs/math) delay)
 ```
 Sets the number of retries and the time of delay (in seconds) in between retries.
